@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080812">
+<title>ROBO AI - All In One AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#080812;
+ color:white;
+ min-height:100vh;
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:250px;background:#10101d;
+ border-right:1px solid #25253c;
+ padding:22px;
+}
+.logo{
+ font-size:27px;font-weight:900;
+ background:linear-gradient(90deg,#a855f7,#38bdf8);
+ color:transparent;background-clip:text;
+ margin-bottom:35px;
+}
+.new{
+ width:100%;padding:14px;
+ background:linear-gradient(90deg,#7c3aed,#2563eb);
+ border:0;border-radius:12px;color:white;
+ font-weight:bold;cursor:pointer;
+}
+.menu{margin-top:25px}
+.menu button{
+ display:block;width:100%;text-align:left;
+ padding:13px;margin:5px 0;
+ color:#c4c4d8;background:transparent;
+ border:0;border-radius:9px;cursor:pointer;
+}
+.menu button:hover{background:#24243b;color:white}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top span{color:#a78bfa}
+.hero{text-align:center;margin:100px auto 45px}
+.hero h1{font-size:clamp(34px,6vw,65px)}
+.gradient{
+ background:linear-gradient(90deg,#a855f7,#38bdf8);
+ color:transparent;background-clip:text;
+}
+.hero p{color:#999;margin-top:15px}
+.tools{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;max-width:850px;margin:35px auto;
+}
+.tool{
+ padding:22px;background:#151525;
+ border:1px solid #292943;border-radius:15px;
+ cursor:pointer;transition:.2s;
+}
+.tool:hover{border-color:#8b5cf6;transform:translateY(-3px)}
+.tool b{display:block;margin-bottom:9px}
+.tool small{color:#999}
+.chat{
+ max-width:850px;margin:35px auto;
+ background:#151525;border:1px solid #292943;
+ padding:12px;border-radius:16px;
+ display:flex;gap:10px;
+}
+.chat input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;padding:12px;
+}
+.chat button{
+ background:#7c3aed;color:white;border:0;
+ border-radius:10px;padding:12px 20px;
+ cursor:pointer;
+}
+#answer{
+ max-width:850px;margin:20px auto;
+ white-space:pre-wrap;line-height:1.7;
+ color:#ddd;
+}
+.footer{text-align:center;color:#666;margin-top:40px}
+@media(max-width:700px){
+ .sidebar{width:75px;padding:12px}
+ .logo{font-size:16px}
+ .new{font-size:0}
+ .new:after{content:"+";font-size:22px}
+ .menu button{font-size:0;text-align:center}
+ .menu button:after{content:"•";font-size:22px}
+ .main{padding:17px}
+ .hero{margin:75px auto 35px}
+ .tools{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="logo">ROBO AI</div>
+ <button class="new" onclick="newChat()">+ New Chat</button>
+ <div class="menu">
+  <button onclick="newChat()">💬 AI Chat</button>
+  <button onclick="selectTool('AI Image')">🎨 AI Image</button>
+  <button onclick="selectTool('AI Video')">🎬 AI Video</button>
+  <button onclick="selectTool('AI Voice')">🎙️ AI Voice</button>
+  <button onclick="selectTool('AI Coding')">💻 AI Coding</button>
+  <button onclick="selectTool('Web Search')">🌐 Web Search</button>
+  <button onclick="selectTool('PDF Assistant')">📄 PDF Assistant</button>
+  <button onclick="selectTool('Translator')">🌍 Translator</button>
+ </div>
+</aside>
+
+<main class="main">
+ <div class="top">
+  <b>Welcome to <span>ROBO AI</span></b>
+  <span>✦ AI Workspace</span>
+ </div>
+
+ <section class="hero">
+  <h1>Imagine More.<br/>
+  <span class="gradient">Create Anything.</span></h1>
+  <p>Your intelligent AI workspace starts here.</p>
+ </section>
+
+ <section class="tools">
+  <div class="tool" onclick="selectTool('AI Chat')">
+   <b>💬 AI Chat</b><small>Talk with AI</small>
+  </div>
+  <div class="tool" onclick="selectTool('AI Image')">
+   <b>🎨 AI Image</b><small>Create images</small>
+  </div>
+  <div class="tool" onclick="selectTool('AI Video')">
+   <b>🎬 AI Video</b><small>Generate videos</small>
+  </div>
+  <div class="tool" onclick="selectTool('AI Voice')">
+   <b>🎙️ AI Voice</b><small>Voice assistant</small>
+  </div>
+  <div class="tool" onclick="selectTool('AI Coding')">
+   <b>💻 AI Coding</b><small>Write code</small>
+  </div>
+  <div class="tool" onclick="selectTool('Web Search')">
+   <b>🌐 Web Search</b><small>Explore the web</small>
+  </div>
+ </section>
+
+ <div class="chat">
+  <input id="prompt" placeholder="Ask ROBO anything..." />
+  <button onclick="sendMessage()">Send ↑</button>
+ </div>
+
+ <div id="answer"></div>
+ <div class="footer">ROBO AI © 2026 · Built for everyone</div>
+</main>
+</div>
+
+<script>
+function newChat(){
+ document.getElementById("prompt").value="";
+ document.getElementById("answer").textContent="";
+}
+function selectTool(name){
+ document.getElementById("prompt").value=name+": ";
+ document.getElementById("prompt").focus();
+}
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const answer=document.getElementById("answer");
+ if(!input.value.trim())return;
+ answer.textContent="ROBO AI Backend is not connected yet. Your message: "+input.value;
+}
+</script>
+</body>
+</html>
